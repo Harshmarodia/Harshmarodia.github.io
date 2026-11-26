@@ -9,6 +9,10 @@
       stack: ['Flutter Web', 'Node.js', 'Express.js', 'MongoDB', 'OTP Auth'],
       year: '2025–2026',
       img: './assets/motobuddy.webp',
+      gallery: [
+        { img: './assets/motobuddy.webp', caption: '01 // MotoBuddy Hero & Service Landing UI' },
+        { img: './assets/motobuddy-ai.webp', caption: '02 // MotoBuddy Expert AI Live Breakdown Chat' }
+      ],
       repo: 'https://github.com/Harshmarodia/Vehicle-Service-App',
       summary: 'Final-year team project (Team of 3): On-demand vehicle servicing & breakdown assistance platform connecting vehicle owners with mechanics.',
       architecture: 'Flutter Web frontend integrated with Node.js & Express.js REST APIs and MongoDB storing users, vehicles, and service requests across 4 OTP-verified roles.',
@@ -68,17 +72,21 @@
     },
     {
       slug: 'ecommerce',
-      name: 'Shopify Storefront UX',
-      shortStack: 'SHOPIFY · UI/UX',
-      stack: ['Shopify', 'E-Commerce UX', 'Navigation Architecture'],
-      year: '2024',
+      name: 'RealLOOK Shopify Storefront',
+      shortStack: 'SHOPIFY · BOOKING UX',
+      stack: ['Shopify', 'Appointment Booking', 'Storefront UX', 'Navigation Architecture'],
+      year: '2024–2025',
       img: './assets/ecommerce.webp',
+      gallery: [
+        { img: './assets/ecommerce.webp', caption: '01 // RealLOOK Custom Shopify Storefront' },
+        { img: './assets/ecommerce-booking.webp', caption: '02 // Integrated Service Slot & Booking Confirmation' }
+      ],
       repo: 'https://github.com/Harshmarodia',
-      summary: 'Custom-configured Shopify storefront optimized for product discovery, clear collection navigation, and conversion-focused UI/UX.',
-      architecture: 'Structured collection hierarchy, product detail templates, and streamlined mobile cart flows tailored for higher product visibility.',
+      summary: 'Custom-built Shopify storefront (RealLOOK) featuring salon service catalogs, appointment time-slot scheduling, and conversion-focused UI/UX.',
+      architecture: 'Structured collection hierarchy, product detail templates, appointment slot booking modal, and streamlined mobile cart flows.',
       highlights: [
-        'Redesigned product detail layout emphasizing variant selection and trust cues.',
-        'Improved navigation hierarchy reducing clicks from landing page to checkout.',
+        'Configured custom product & service booking flows with time-zone aware slot confirmation.',
+        'Redesigned navigation and landing showcase emphasizing clear calls to action.',
         'Responsive storefront tuning across mobile and desktop viewports.'
       ]
     },
@@ -294,6 +302,17 @@
           </div>
         </div>
       </div>
+
+      ${p.gallery ? `
+        <div class="case-gallery-grid">
+          ${p.gallery.map(g => `
+            <figure class="case-gallery-card">
+              <img src="${g.img}" alt="${g.caption}" loading="lazy">
+              <figcaption class="case-gallery-cap">${g.caption}</figcaption>
+            </figure>
+          `).join('')}
+        </div>
+      ` : ''}
 
       <div style="padding-top:16px;border-top:1px solid var(--line-light)">
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -689,7 +708,18 @@
   const lightbox = $('#lightbox');
   let lbIdx = 0;
 
-  archiveGrid.innerHTML = PROJECTS.map((p, idx) => `
+  const ARCHIVE_ITEMS = [
+    { name: 'MotoBuddy · Hero Landing Page', year: '2025–2026', img: './assets/motobuddy.webp' },
+    { name: 'MotoBuddy · Expert AI Assistant', year: '2025–2026', img: './assets/motobuddy-ai.webp' },
+    { name: 'Library System · Admin Dashboard', year: '2025', img: './assets/library.webp' },
+    { name: 'RealLOOK · Shopify Storefront', year: '2024–2025', img: './assets/ecommerce.webp' },
+    { name: 'RealLOOK · Booking Confirmation', year: '2024–2025', img: './assets/ecommerce-booking.webp' },
+    { name: 'Tic Tac Toe · Hard Mode Board', year: '2025', img: './assets/tictactoe.webp' },
+    { name: 'Momo Express · Cloud Kitchen', year: '2026', img: './assets/momo-express.webp' },
+    { name: 'Coffee & Editorial Blogs', year: '2023–2024', img: './assets/blog.webp' }
+  ];
+
+  archiveGrid.innerHTML = ARCHIVE_ITEMS.map((p, idx) => `
     <figure class="archive-item" data-idx="${idx}" data-cursor="INSPECT">
       <div class="archive-img"><img src="${p.img}" alt="${p.name} UI preview" loading="lazy"></div>
       <figcaption class="archive-cap"><strong>${p.name}</strong><span>${p.year}</span></figcaption>
@@ -697,8 +727,8 @@
   `).join('');
 
   function openLightbox(idx) {
-    lbIdx = (idx + PROJECTS.length) % PROJECTS.length;
-    const item = PROJECTS[lbIdx];
+    lbIdx = (idx + ARCHIVE_ITEMS.length) % ARCHIVE_ITEMS.length;
+    const item = ARCHIVE_ITEMS[lbIdx];
     $('#lb-title').textContent = `${item.name} // ${item.year}`;
     $('#lb-img').src = item.img;
     $('#lb-img').alt = item.name;
