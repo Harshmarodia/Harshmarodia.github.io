@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://harshmarodia.github.io/sitemap.xml
+Host: https://harshmarodia.github.io

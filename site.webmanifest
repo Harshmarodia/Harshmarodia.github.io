@@ -1,0 +1,16 @@
+{
+  "name": "Harsh Marodia — AI Developer Intern & Full-Stack Developer",
+  "short_name": "Harsh Marodia",
+  "description": "Official portfolio of Harsh Marodia, AI Developer Intern at ZIU and Full-Stack Software Developer in Ahmedabad, India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#F5B700",
+  "icons": [
+    {
+      "src": "assets/og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png"
+    }
+  ]
+}
