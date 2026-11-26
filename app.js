@@ -14,7 +14,7 @@
         { img: './assets/motobuddy-ai.webp', caption: '02 // MotoBuddy Expert AI Live Breakdown Chat' }
       ],
       repo: 'https://github.com/Harshmarodia/Vehicle-Service-App',
-      summary: 'Final-year team project (Team of 3): On-demand vehicle servicing & breakdown assistance platform connecting vehicle owners with mechanics.',
+      summary: 'Final-year team project (Team of 3): On-demand vehicle servicing & AI breakdown assistance platform connecting vehicle owners with mechanics.',
       architecture: 'Flutter Web frontend integrated with Node.js & Express.js REST APIs and MongoDB storing users, vehicles, and service requests across 4 OTP-verified roles.',
       highlights: [
         'Designed 4 distinct user roles (Customer, Agent, Mechanic, Admin) with OTP-based login.',
@@ -30,44 +30,12 @@
       year: '2025',
       img: './assets/library.webp',
       repo: 'https://github.com/Harshmarodia/library-management-system',
-      summary: 'Web-based system built to digitize library record management with a centralized interface for book inventory and member rentals.',
+      summary: 'Web-based system built to digitize library record management with a centralized admin dashboard for book inventory and member rentals.',
       architecture: 'PHP server-side backend connected to a normalized MySQL database, engineered and tested in XAMPP with dedicated admin and member workflows.',
       highlights: [
         'Centralized catalog interface with real-time book issuance and return tracking.',
         'Normalized relational MySQL database connectivity and role-based dashboards.',
         'Built responsive multi-device UI for librarians and student members.'
-      ]
-    },
-    {
-      slug: 'momo-express',
-      name: 'Momo Express Kitchen',
-      shortStack: 'NODE · HTML · CSS',
-      stack: ['Node.js', 'HTML5', 'CSS3', 'JavaScript', 'Admin Console'],
-      year: '2026',
-      img: './assets/momo-express.webp',
-      repo: 'https://github.com/Harshmarodia/momo-express',
-      summary: 'Full-stack cloud kitchen ordering web app and admin portal built for authentic Bihari and Nepali food delivery in Ahmedabad.',
-      architecture: 'Node.js backend server powering an interactive menu storefront, combo & tiffin subscription flows, and an admin order dashboard.',
-      highlights: [
-        'Categorized menu UX covering combos, daily tiffins, momos, and regional specialties.',
-        'Dedicated admin.html management interface backed by server.js.',
-        'Fast mobile-first checkout flow designed for local customer conversions.'
-      ]
-    },
-    {
-      slug: 'tictactoe',
-      name: 'Tic Tac Toe & Game UIs',
-      shortStack: 'JS · STITCH UI',
-      stack: ['HTML5', 'CSS3', 'JavaScript', 'Stitch UI Design'],
-      year: '2025',
-      img: './assets/tictactoe.webp',
-      repo: 'https://github.com/Harshmarodia/TIC-TAC-TOE',
-      summary: 'Multi-mode interactive 3x3 JavaScript engine (Easy, Hard AI, Pass & Play) alongside an Indian street-themed endless runner mobile game UI flow designed in Stitch.',
-      architecture: 'Pure vanilla JavaScript state machine with separate mode engines (easy.js, Hardtic.js, playvsplay.js) plus high-contrast game screen flows.',
-      highlights: [
-        'Instant move validation, win-line detection, and draw state handling.',
-        'Three distinct game modes including unbeatable Hard AI logic.',
-        'Designed endless runner mobile game screens and UI flow using Stitch.'
       ]
     },
     {
@@ -91,6 +59,22 @@
       ]
     },
     {
+      slug: 'tictactoe',
+      name: 'Tic Tac Toe & Game UIs',
+      shortStack: 'JS · STITCH UI',
+      stack: ['HTML5', 'CSS3', 'JavaScript', 'Stitch UI Design'],
+      year: '2025',
+      img: './assets/tictactoe.webp',
+      repo: 'https://github.com/Harshmarodia/TIC-TAC-TOE',
+      summary: 'Multi-mode interactive 3x3 JavaScript engine (Easy, Hard AI, Pass & Play) alongside an Indian street-themed endless runner mobile game UI flow designed in Stitch.',
+      architecture: 'Pure vanilla JavaScript state machine with separate mode engines (easy.js, Hardtic.js, playvsplay.js) plus high-contrast game screen flows.',
+      highlights: [
+        'Instant move validation, win-line detection, and draw state handling.',
+        'Three distinct game modes including unbeatable Hard AI logic.',
+        'Designed endless runner mobile game screens and UI flow using Stitch.'
+      ]
+    },
+    {
       slug: 'blog',
       name: 'Coffee & Editorial Blogs',
       shortStack: 'WP · HTML/CSS/JS',
@@ -108,12 +92,124 @@
     }
   ];
 
+  const REEL_FRAMES = [
+    { slug: 'motobuddy', name: 'MotoBuddy · Hero Landing', stack: 'FLUTTER · NODE · AI', year: '2025–2026', img: './assets/motobuddy.webp' },
+    { slug: 'motobuddy', name: 'MotoBuddy · Expert AI Chat', stack: 'AI ASSISTANT · DISPATCH', year: '2025–2026', img: './assets/motobuddy-ai.webp' },
+    { slug: 'library', name: 'Library · Admin Dashboard', stack: 'PHP · MYSQL · XAMPP', year: '2025', img: './assets/library.webp' },
+    { slug: 'ecommerce', name: 'RealLOOK · Shopify Store', stack: 'SHOPIFY · UX DESIGN', year: '2024–2025', img: './assets/ecommerce.webp' },
+    { slug: 'ecommerce', name: 'RealLOOK · Slot Booking', stack: 'BOOKING FLOW · MODAL', year: '2024–2025', img: './assets/ecommerce-booking.webp' },
+    { slug: 'tictactoe', name: 'Tic Tac Toe · Hard Mode', stack: 'JAVASCRIPT · GAME', year: '2025', img: './assets/tictactoe.webp' },
+    { slug: 'blog', name: 'Coffee & Editorial Blogs', stack: 'WORDPRESS · HTML/CSS', year: '2023–2024', img: './assets/blog.webp' }
+  ];
+
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
 
   /* =========================================================
-     1. CLOCK + TEXT SCRAMBLE TAGLINES + COPY EMAIL
+     1. CINEMATIC PRELOADER CURTAIN (00 -> 100)
+     ========================================================= */
+  const bootCurtain = $('#boot-curtain');
+  const bootNum = $('#boot-num');
+  const bootBar = $('#boot-bar-fill');
+  if (bootCurtain) {
+    let pct = 0;
+    const stepTime = RM ? 1 : 18;
+    const timer = setInterval(() => {
+      pct = Math.min(100, pct + (RM ? 100 : Math.ceil(Math.random() * 14)));
+      bootNum.textContent = String(pct).padStart(2, '0');
+      bootBar.style.width = `${pct}%`;
+      if (pct >= 100) {
+        clearInterval(timer);
+        setTimeout(() => bootCurtain.classList.add('is-done'), RM ? 0 : 180);
+      }
+    }, stepTime);
+  }
+
+  /* =========================================================
+     2. DUAL-LAYER SPRING CURSOR & MAGNETIC BUTTONS
+     ========================================================= */
+  const curDot = $('#cur-dot');
+  const curRing = $('#cur-ring');
+  let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+  let rx = mx, ry = my;
+
+  if (fine && window.innerWidth > 860 && curDot && curRing) {
+    addEventListener('mousemove', e => {
+      mx = e.clientX;
+      my = e.clientY;
+      curDot.style.transform = `translate(${mx}px, ${my}px)`;
+      const fxRoot = $('#esc-fx');
+      if (fxRoot) {
+        fxRoot.style.setProperty('--fx-x', `${mx}px`);
+        fxRoot.style.setProperty('--fx-y', `${my}px`);
+      }
+      const lens = $('#fx-lens');
+      if (lens) {
+        lens.style.left = `${mx}px`;
+        lens.style.top = `${my}px`;
+      }
+    });
+
+    document.addEventListener('mouseover', e => {
+      const hit = e.target.closest('[data-cursor]');
+      if (hit) {
+        curRing.textContent = hit.dataset.cursor;
+        curRing.classList.add('is-labeled');
+      } else {
+        curRing.textContent = '';
+        curRing.classList.remove('is-labeled');
+      }
+    });
+
+    (function cursorLoop() {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      curRing.style.transform = `translate(${rx}px, ${ry}px)`;
+      requestAnimationFrame(cursorLoop);
+    })();
+  }
+
+  function bindMagnetic(root = document) {
+    if (!fine || RM) return;
+    $$('.mag', root).forEach(el => {
+      if (el._magBound) return;
+      el._magBound = true;
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - r.left - r.width / 2) * 0.22;
+        const dy = (e.clientY - r.top - r.height / 2) * 0.28;
+        el.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    });
+  }
+  bindMagnetic();
+
+  function bindTiltCards(root = document) {
+    if (!fine || RM) return;
+    $$('.tilt-card', root).forEach(card => {
+      if (card._tiltBound) return;
+      card._tiltBound = true;
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--ry', `${((px - 0.5) * 7).toFixed(2)}deg`);
+        card.style.setProperty('--rx', `${((0.5 - py) * 7).toFixed(2)}deg`);
+        card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  /* =========================================================
+     3. LIVE IST CLOCK + SCRAMBLE TAGLINES + COPY EMAIL
      ========================================================= */
   function updateClocks() {
     const now = new Date().toLocaleTimeString('en-GB', {
@@ -126,29 +222,23 @@
       istEl.innerHTML = `${hh}<span class="clock-colon">:</span>${mm}<span class="clock-colon">:</span>${ss} IST`;
     }
     const infoClock = $('#info-clock');
-    if (infoClock) {
-      infoClock.textContent = `${now} IST`;
-    }
+    if (infoClock) infoClock.textContent = `${now} IST`;
   }
   updateClocks();
   setInterval(updateClocks, 1000);
 
   const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/+-*';
   function scrambleText(el, finalText) {
-    if (RM) {
-      el.textContent = finalText;
-      return;
-    }
+    if (!el) return;
+    if (RM) { el.textContent = finalText; return; }
     let step = 0;
     clearInterval(el._scrTimer);
     el._scrTimer = setInterval(() => {
-      el.textContent = [...finalText]
-        .map((ch, idx) => {
-          if (ch === ' ' || ch === '.') return ch;
-          if (idx < step / 2) return ch;
-          return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
-        })
-        .join('');
+      el.textContent = [...finalText].map((ch, idx) => {
+        if (ch === ' ' || ch === '.') return ch;
+        if (idx < step / 2) return ch;
+        return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+      }).join('');
       step += 1;
       if (step > finalText.length * 2) {
         clearInterval(el._scrTimer);
@@ -176,11 +266,11 @@
     }, 6000);
   }
 
-  function copyEmail(email) {
+  function copyEmail(txt) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(email).catch(() => fallbackCopy(email));
+      return navigator.clipboard.writeText(txt).catch(() => fallbackCopy(txt));
     }
-    fallbackCopy(email);
+    fallbackCopy(txt);
     return Promise.resolve();
   }
   function fallbackCopy(txt) {
@@ -196,8 +286,7 @@
 
   const copyBtn = $('#btn-copy-email');
   copyBtn?.addEventListener('click', () => {
-    const email = copyBtn.dataset.email;
-    copyEmail(email).then(() => {
+    copyEmail(copyBtn.dataset.email).then(() => {
       const state = $('#copy-email-state');
       state.textContent = 'COPIED ✓';
       setTimeout(() => { state.textContent = 'COPY'; }, 2000);
@@ -205,7 +294,7 @@
   });
 
   /* =========================================================
-     2. FIXED MENU, EXPAND PANEL & SCROLL COLLAPSE
+     4. FIXED MENU, EXPAND DRAWER & SCROLL COLLAPSE
      ========================================================= */
   const fixedMenu = $('#fixed-menu');
   const btnExpand = $('#btn-expand');
@@ -246,7 +335,7 @@
   }, { passive: true });
 
   /* =========================================================
-     3. ROUTER & CASE STUDY RENDERING
+     5. ROUTER & CASE STUDY RENDERING
      ========================================================= */
   const veil = $('#pt-veil');
   const veilLabel = $('#pt-veil-label');
@@ -283,7 +372,7 @@
           </div>
           <div class="white-band">
             <div class="band-label">Destination</div>
-            <a href="${p.repo}" target="_blank" rel="noopener" class="cta-dark-btn">VIEW REPOSITORY ON GITHUB &gt;</a>
+            <a href="${p.repo}" target="_blank" rel="noopener" class="cta-dark-btn mag">VIEW REPOSITORY ON GITHUB &gt;</a>
           </div>
         </div>
 
@@ -306,8 +395,8 @@
       ${p.gallery ? `
         <div class="case-gallery-grid">
           ${p.gallery.map(g => `
-            <figure class="case-gallery-card">
-              <img src="${g.img}" alt="${g.caption}" loading="lazy">
+            <figure class="case-gallery-card tilt-card">
+              <div class="case-gallery-card-media"><img src="${g.img}" alt="${g.caption}" loading="lazy"></div>
               <figcaption class="case-gallery-cap">${g.caption}</figcaption>
             </figure>
           `).join('')}
@@ -316,12 +405,12 @@
 
       <div style="padding-top:16px;border-top:1px solid var(--line-light)">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <span class="upper" style="color:var(--turmeric)">More Work</span>
-          <a href="#work" data-route="work" class="mini-btn is-accent">VIEW ALL WORK &gt;</a>
+          <span class="upper" style="color:var(--gold)">More Work</span>
+          <a href="#work" data-route="work" class="mini-btn is-accent mag">VIEW ALL WORK &gt;</a>
         </div>
         <div class="more-work-grid">
           ${[next1, next2].map(nx => `
-            <a href="#work/${nx.slug}" data-route="case:${nx.slug}" class="work-feed-card" data-cursor="VIEW">
+            <a href="#work/${nx.slug}" data-route="case:${nx.slug}" class="work-feed-card tilt-card" data-cursor="VIEW">
               <div class="work-feed-img"><img src="${nx.img}" alt="${nx.name}" loading="lazy"></div>
               <div class="work-feed-meta">
                 <div><h3>${nx.name}</h3><p>${nx.shortStack}</p></div>
@@ -332,6 +421,8 @@
         </div>
       </div>
     `;
+    bindMagnetic($('#case-container'));
+    bindTiltCards($('#case-container'));
   }
 
   function navigateTo(target, pushHash = true) {
@@ -361,15 +452,11 @@
       if (viewKey === 'case') renderCaseStudy(caseSlug || PROJECTS[0].slug);
 
       $$('.view').forEach(v => v.classList.toggle('is-active', v.id === `view-${viewKey}`));
-
       const activeNavRoute = viewKey === 'case' ? 'work' : viewKey;
       $$('.nav-link').forEach(a => a.classList.toggle('is-active', a.dataset.route === activeNavRoute));
 
       holdWrap?.classList.toggle('is-hidden', viewKey !== 'home');
-
-      if (viewKey !== 'home') {
-        exitCarouselMode();
-      }
+      if (viewKey !== 'home') exitCarouselMode();
 
       if (pushHash) {
         const nextHash = viewKey === 'case' ? `#work/${caseSlug}` : `#${viewKey}`;
@@ -379,7 +466,7 @@
       window.scrollTo({ top: 0, behavior: 'instant' });
     };
 
-    if (RM || currentRoute === viewKey && viewKey !== 'case') {
+    if (RM || (currentRoute === viewKey && viewKey !== 'case')) {
       executeSwitch();
       return;
     }
@@ -389,7 +476,7 @@
     setTimeout(() => {
       executeSwitch();
       requestAnimationFrame(() => veil.classList.remove('is-active'));
-    }, 220);
+    }, 200);
   }
 
   document.addEventListener('click', e => {
@@ -407,7 +494,7 @@
   addEventListener('hashchange', syncFromHash);
 
   /* =========================================================
-     4. HOME SELECTED WORK AUTOPLAY SWEEP & BACKGROUND
+     6. HOME SELECTED WORK AUTOPLAY SWEEP & HERO CANVAS
      ========================================================= */
   const swRowsEl = $('#sw-rows');
   const bgStageEl = $('#hero-bg-stage');
@@ -442,7 +529,7 @@
     sweepProgress = 0;
     swRows.forEach((r, i) => {
       r.classList.toggle('is-active', i === idx);
-      r.style.setProperty('--prog', i === idx ? '0%' : '0%');
+      r.style.setProperty('--prog', '0%');
     });
     bgSlides.forEach((s, i) => s.classList.toggle('is-current', i === idx));
   }
@@ -457,9 +544,7 @@
       sweepPaused = false;
       sweepProgress = 25;
     });
-    row.addEventListener('click', () => {
-      navigateTo(`case:${PROJECTS[idx].slug}`);
-    });
+    row.addEventListener('click', () => navigateTo(`case:${PROJECTS[idx].slug}`));
   });
 
   let lastFrame = performance.now();
@@ -478,13 +563,9 @@
   }
   requestAnimationFrame(tickSweep);
 
-  /* =========================================================
-     5. HOME GENERATIVE BANDHANI DOT-WAVE CANVAS (#hero-canvas)
-     ========================================================= */
   const heroCanvas = $('#hero-canvas');
   const hctx = heroCanvas.getContext('2d');
-  let hw = 0, hh = 0, mx = -999, my = -999, phase = 0;
-
+  let hw = 0, hh = 0, phase = 0;
   function resizeHeroCanvas() {
     hw = heroCanvas.width = heroCanvas.offsetWidth;
     hh = heroCanvas.height = heroCanvas.offsetHeight;
@@ -492,56 +573,20 @@
   resizeHeroCanvas();
   addEventListener('resize', resizeHeroCanvas);
 
-  addEventListener('mousemove', e => {
-    mx = e.clientX;
-    my = e.clientY;
-    const fxRoot = $('#esc-fx');
-    if (fxRoot) {
-      fxRoot.style.setProperty('--fx-x', `${mx}px`);
-      fxRoot.style.setProperty('--fx-y', `${my}px`);
-    }
-    const lens = $('#fx-lens');
-    if (lens) {
-      lens.style.left = `${mx}px`;
-      lens.style.top = `${my}px`;
-    }
-    const tag = $('#cursor-tag');
-    if (tag) {
-      tag.style.left = `${mx}px`;
-      tag.style.top = `${my}px`;
-    }
-  });
-
-  document.addEventListener('mouseover', e => {
-    const tag = $('#cursor-tag');
-    if (!tag) return;
-    const hit = e.target.closest('[data-cursor]');
-    if (hit) {
-      tag.textContent = hit.dataset.cursor;
-      tag.classList.add('is-visible');
-    } else {
-      tag.classList.remove('is-visible');
-    }
-  });
-
   function drawHeroDots() {
-    if (currentRoute === 'home' && !RM) {
-      phase += 0.022;
+    if (currentRoute === 'home' && !RM && !$('#view-home').classList.contains('is-carousel-solid')) {
+      phase += 0.02;
       hctx.clearRect(0, 0, hw, hh);
-      const spacing = 38;
+      const spacing = 40;
       for (let y = spacing / 2; y < hh; y += spacing) {
         for (let x = spacing / 2; x < hw; x += spacing) {
           const dist = Math.hypot(x - mx, y - my);
-          const influence = Math.max(0, 1 - dist / 210);
-          const wave = Math.sin(phase + x * 0.012 + y * 0.012) * 0.5 + 0.5;
-          const r = 1.2 + wave * 1.4 + influence * 6.5;
-          if (influence > 0.35) {
-            hctx.fillStyle = 'rgba(230, 0, 126, 0.78)';
-          } else if (influence > 0.05) {
-            hctx.fillStyle = 'rgba(245, 183, 0, 0.58)';
-          } else {
-            hctx.fillStyle = 'rgba(245, 183, 0, 0.16)';
-          }
+          const inf = Math.max(0, 1 - dist / 220);
+          const wave = Math.sin(phase + x * 0.011 + y * 0.011) * 0.5 + 0.5;
+          const r = 1.1 + wave * 1.2 + inf * 5.6;
+          if (inf > 0.35) hctx.fillStyle = 'rgba(201, 46, 90, 0.72)';
+          else if (inf > 0.05) hctx.fillStyle = 'rgba(229, 169, 59, 0.52)';
+          else hctx.fillStyle = 'rgba(229, 169, 59, 0.13)';
           hctx.beginPath();
           hctx.arc(x, y, r, 0, Math.PI * 2);
           hctx.fill();
@@ -553,34 +598,114 @@
   requestAnimationFrame(drawHeroDots);
 
   /* =========================================================
-     6. CLICK & HOLD CAROUSEL MODE
+     7. 3D MOVIE-REEL CAROUSEL (Drag Left = Back, Drag Right = Forward)
      ========================================================= */
   const viewHome = $('#view-home');
   const holdFg = $('#hold-fg');
-  const carouselTrack = $('#carousel-track');
   const carouselViewport = $('#carousel-viewport');
-  let holdTimer = null;
-  let holdStart = 0;
-  let carouselX = 0;
+  const sprocketTop = $('#reel-sprocket-top');
+  const sprocketBot = $('#reel-sprocket-bot');
+  const reelCapTitle = $('#reel-cap-title');
+  const reelCapStack = $('#reel-cap-stack');
+  const reelCapYear = $('#reel-cap-year');
+  const reelCounter = $('#reel-frame-counter');
 
-  carouselTrack.innerHTML = PROJECTS.map(p => `
-    <article class="carousel-card" data-slug="${p.slug}">
-      <div class="carousel-card-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
-      <div class="carousel-card-cap">
-        <strong>${p.name}</strong>
-        <span>${p.year}</span>
-        <span>${p.shortStack}</span>
+  let reelCurrent = 0;   // animated continuous reel index
+  let reelTarget = 0;    // target reel index (drag right decreases? Wait: see direction mapping below!)
+  let reelVelocity = 0;
+  let isReelDragging = false;
+  let reelDragStartX = 0;
+  let reelDragBaseTarget = 0;
+  let reelDragMoved = false;
+  let reelLastX = 0;
+  let reelLastCenterIdx = 0;
+
+  carouselViewport.innerHTML = REEL_FRAMES.map((f, idx) => `
+    <article class="reel-card${idx === 0 ? ' is-center' : ''}" data-idx="${idx}" data-slug="${f.slug}">
+      <div class="reel-frame-meta">
+        <span>FRAME 0${idx + 1} // 35MM</span>
+        <span>${f.year}</span>
       </div>
+      <div class="carousel-card-img"><img src="${f.img}" alt="${f.name}" draggable="false" loading="lazy"></div>
     </article>
   `).join('');
+
+  const reelCards = $$('.reel-card', carouselViewport);
+  const N = REEL_FRAMES.length;
+
+  function mod(n, m) {
+    return ((n % m) + m) % m;
+  }
+
+  function updateReelCaption(centerIdx) {
+    const f = REEL_FRAMES[centerIdx];
+    reelCapTitle.textContent = f.name;
+    reelCapStack.textContent = f.stack;
+    reelCapYear.textContent = f.year;
+    reelCounter.textContent = `FRAME ${String(centerIdx + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
+  }
+  updateReelCaption(0);
+
+  function renderReelFrame() {
+    if (viewHome.classList.contains('is-carousel-solid')) {
+      const diff = reelTarget - reelCurrent;
+      reelVelocity = diff * 0.14;
+      reelCurrent += reelVelocity;
+
+      const cardW = reelCards[0]?.offsetWidth || 540;
+      const spreadX = cardW * 0.68;
+
+      const centerIdx = mod(Math.round(reelCurrent), N);
+      if (centerIdx !== reelLastCenterIdx) {
+        reelLastCenterIdx = centerIdx;
+        updateReelCaption(centerIdx);
+      }
+
+      if (sprocketTop && sprocketBot) {
+        const sx = `${(-reelCurrent * 140).toFixed(1)}px`;
+        sprocketTop.style.setProperty('--sprocket-x', sx);
+        sprocketBot.style.setProperty('--sprocket-x', sx);
+      }
+
+      reelCards.forEach((card, i) => {
+        // Wrapped shortest distance in [-N/2, N/2]
+        let d = mod(i - reelCurrent + N / 2, N) - N / 2;
+        const absD = Math.abs(d);
+
+        // Movie-reel depth:
+        // Left side (d < 0) & right side (d > 0) recede cleanly into 3D Z-space behind center card
+        // Dragging LEFT sends center card into the LEFT back stack (d < 0, deeper Z, smaller scale, monochrome)
+        // Dragging RIGHT advances cards FORWARD out of the rear reel toward front center (scale 1, Z +40)
+        const tx = d * spreadX;
+        const tz = 40 - absD * 210;
+        const ry = Math.max(-34, Math.min(34, -d * 18 - reelVelocity * 28));
+        const sc = Math.max(0.56, 1 - absD * 0.17);
+        const op = Math.max(0, 1 - absD * 0.3);
+        const gray = Math.min(1, absD * 0.85);
+        const bright = Math.max(0.42, 1 - absD * 0.25);
+
+        card.style.transform = `translate3d(${tx.toFixed(1)}px, 0px, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        card.style.opacity = op.toFixed(3);
+        card.style.zIndex = String(Math.round(50 - absD * 10));
+        card.style.filter = `grayscale(${gray.toFixed(2)}) brightness(${bright.toFixed(2)})`;
+        card.classList.toggle('is-center', absD < 0.45);
+      });
+    }
+    requestAnimationFrame(renderReelFrame);
+  }
+  requestAnimationFrame(renderReelFrame);
+
+  // Hold ring + quick-click friendly entry
+  let holdTimer = null;
+  let holdStart = 0;
 
   function enterCarouselMode() {
     viewHome.classList.add('is-carousel-solid');
     $('#carousel-stage').setAttribute('aria-hidden', 'false');
     holdWrap.classList.remove('is-holding');
-    holdFg.style.setProperty('--dash', '94.2');
-    carouselX = 0;
-    carouselTrack.style.transform = 'translateX(0px)';
+    holdFg.style.setProperty('--dash', '100.5');
+    reelTarget = activeWorkIdx;
+    reelCurrent = activeWorkIdx;
   }
 
   function exitCarouselMode() {
@@ -596,8 +721,8 @@
     holdStart = performance.now();
     holdWrap.classList.add('is-holding');
     const tickHold = now => {
-      const p = Math.min(1, (now - holdStart) / 950);
-      holdFg.style.setProperty('--dash', String(94.2 * (1 - p)));
+      const p = Math.min(1, (now - holdStart) / 650);
+      holdFg.style.setProperty('--dash', String(100.5 * (1 - p)));
       if (p >= 1) {
         enterCarouselMode();
         return;
@@ -611,7 +736,7 @@
     if (holdTimer) cancelAnimationFrame(holdTimer);
     holdTimer = null;
     holdWrap.classList.remove('is-holding');
-    holdFg.style.setProperty('--dash', '94.2');
+    holdFg.style.setProperty('--dash', '100.5');
   }
 
   holdWrap?.addEventListener('pointerdown', startHold);
@@ -619,46 +744,71 @@
   holdWrap?.addEventListener('pointerleave', cancelHold);
   $('#btn-exit-carousel')?.addEventListener('click', exitCarouselMode);
 
-  let isDragging = false, dragStartX = 0, dragBaseX = 0, dragMoved = false;
+  // Drag physics:
+  // Drag LEFT (dx < 0) => reelTarget += positive => active frame moves LEFT & recedes into BACK Z-depth!
+  // Drag RIGHT (dx > 0) => reelTarget -= negative => rear frames come FORWARD to front center!
   carouselViewport?.addEventListener('pointerdown', e => {
-    isDragging = true;
-    dragMoved = false;
-    dragStartX = e.clientX;
-    dragBaseX = carouselX;
+    if (!viewHome.classList.contains('is-carousel-solid')) return;
+    isReelDragging = true;
+    reelDragMoved = false;
+    reelDragStartX = e.clientX;
+    reelLastX = e.clientX;
+    reelDragBaseTarget = reelTarget;
     carouselViewport.classList.add('is-dragging');
+    try { carouselViewport.setPointerCapture(e.pointerId); } catch (_) {}
   });
 
   addEventListener('pointermove', e => {
-    if (!isDragging) return;
-    const dx = e.clientX - dragStartX;
-    if (Math.abs(dx) > 6) dragMoved = true;
-    const maxPull = Math.max(0, carouselTrack.scrollWidth - window.innerWidth + 400);
-    carouselX = Math.max(-maxPull, Math.min(0, dragBaseX + dx));
-    carouselTrack.style.transform = `translateX(${carouselX}px)`;
+    if (!isReelDragging) return;
+    const dx = e.clientX - reelDragStartX;
+    const stepDx = e.clientX - reelLastX;
+    reelLastX = e.clientX;
+    if (Math.abs(dx) > 5) reelDragMoved = true;
+    const pxPerCard = Math.max(200, (reelCards[0]?.offsetWidth || 500) * 0.48);
+    reelTarget = reelDragBaseTarget - dx / pxPerCard;
+    reelVelocity = -stepDx / pxPerCard;
   });
 
-  addEventListener('pointerup', () => {
-    if (!isDragging) return;
-    isDragging = false;
+  function endReelDrag() {
+    if (!isReelDragging) return;
+    isReelDragging = false;
     carouselViewport.classList.remove('is-dragging');
-  });
+    reelTarget = Math.round(reelTarget + Math.max(-0.5, Math.min(0.5, reelVelocity * 3)));
+  }
+
+  addEventListener('pointerup', endReelDrag);
+  addEventListener('pointercancel', endReelDrag);
 
   carouselViewport?.addEventListener('wheel', e => {
     if (!viewHome.classList.contains('is-carousel-solid')) return;
     e.preventDefault();
-    const maxPull = Math.max(0, carouselTrack.scrollWidth - window.innerWidth + 400);
-    carouselX = Math.max(-maxPull, Math.min(0, carouselX - (e.deltaY + e.deltaX)));
-    carouselTrack.style.transform = `translateX(${carouselX}px)`;
+    const delta = e.deltaY + e.deltaX;
+    reelTarget += delta > 0 ? 1 : -1;
   }, { passive: false });
 
-  carouselTrack.addEventListener('click', e => {
-    if (dragMoved) return;
-    const card = e.target.closest('.carousel-card');
-    if (card) navigateTo(`case:${card.dataset.slug}`);
+  $('#btn-reel-prev')?.addEventListener('click', () => { reelTarget -= 1; });
+  $('#btn-reel-next')?.addEventListener('click', () => { reelTarget += 1; });
+  $('#btn-reel-open')?.addEventListener('click', () => {
+    const center = REEL_FRAMES[mod(Math.round(reelTarget), N)];
+    navigateTo(`case:${center.slug}`);
+  });
+
+  carouselViewport?.addEventListener('click', e => {
+    if (reelDragMoved) return;
+    const card = e.target.closest('.reel-card');
+    if (!card) return;
+    const idx = Number(card.dataset.idx);
+    const centerIdx = mod(Math.round(reelTarget), N);
+    if (idx === centerIdx) {
+      navigateTo(`case:${card.dataset.slug}`);
+    } else {
+      const shortest = mod(idx - reelTarget + N / 2, N) - N / 2;
+      reelTarget += shortest;
+    }
   });
 
   /* =========================================================
-     7. WORK INDEX STICKY SCROLL-SPY & FEED
+     8. WORK INDEX STICKY SCROLL-SPY & FEED
      ========================================================= */
   const workIndexEl = $('#work-index-list');
   const workFeedEl = $('#work-feed');
@@ -675,7 +825,7 @@
   `;
 
   workFeedEl.innerHTML = PROJECTS.map((p, idx) => `
-    <article class="work-feed-card" id="feed-${p.slug}" data-idx="${idx}" data-route="case:${p.slug}" data-cursor="VIEW">
+    <article class="work-feed-card tilt-card" id="feed-${p.slug}" data-idx="${idx}" data-route="case:${p.slug}" data-cursor="VIEW">
       <div class="work-feed-img"><img src="${p.img}" alt="${p.name} preview" loading="lazy"></div>
       <div class="work-feed-meta">
         <div>
@@ -686,11 +836,10 @@
       </div>
     </article>
   `).join('');
+  bindTiltCards(workFeedEl);
 
   const workRows = $$('.work-index-row', workIndexEl);
-  workRows.forEach(row => {
-    row.addEventListener('click', () => navigateTo(`case:${row.dataset.slug}`));
-  });
+  workRows.forEach(row => row.addEventListener('click', () => navigateTo(`case:${row.dataset.slug}`)));
 
   const workObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -702,7 +851,7 @@
   $$('.work-feed-card', workFeedEl).forEach(card => workObserver.observe(card));
 
   /* =========================================================
-     8. ARCHIVE & LIGHTBOX MODAL
+     9. ARCHIVE & LIGHTBOX MODAL (7 Full-Fit Visuals)
      ========================================================= */
   const archiveGrid = $('#archive-grid');
   const lightbox = $('#lightbox');
@@ -715,16 +864,16 @@
     { name: 'RealLOOK · Shopify Storefront', year: '2024–2025', img: './assets/ecommerce.webp' },
     { name: 'RealLOOK · Booking Confirmation', year: '2024–2025', img: './assets/ecommerce-booking.webp' },
     { name: 'Tic Tac Toe · Hard Mode Board', year: '2025', img: './assets/tictactoe.webp' },
-    { name: 'Momo Express · Cloud Kitchen', year: '2026', img: './assets/momo-express.webp' },
     { name: 'Coffee & Editorial Blogs', year: '2023–2024', img: './assets/blog.webp' }
   ];
 
   archiveGrid.innerHTML = ARCHIVE_ITEMS.map((p, idx) => `
-    <figure class="archive-item" data-idx="${idx}" data-cursor="INSPECT">
+    <figure class="archive-item tilt-card" data-idx="${idx}" data-cursor="INSPECT">
       <div class="archive-img"><img src="${p.img}" alt="${p.name} UI preview" loading="lazy"></div>
       <figcaption class="archive-cap"><strong>${p.name}</strong><span>${p.year}</span></figcaption>
     </figure>
   `).join('');
+  bindTiltCards(archiveGrid);
 
   function openLightbox(idx) {
     lbIdx = (idx + ARCHIVE_ITEMS.length) % ARCHIVE_ITEMS.length;
@@ -742,12 +891,10 @@
   $('#lb-prev').addEventListener('click', () => openLightbox(lbIdx - 1));
   $('#lb-next').addEventListener('click', () => openLightbox(lbIdx + 1));
   $('#lb-close').addEventListener('click', () => lightbox.classList.remove('is-open'));
-  lightbox.addEventListener('click', e => {
-    if (e.target === lightbox) lightbox.classList.remove('is-open');
-  });
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('is-open'); });
 
   /* =========================================================
-     9. INTERACTIVE ESC EFFECTS ENGINE (100% Free Canvas + CSS)
+     10. INTERACTIVE ESC EFFECTS ENGINE
      ========================================================= */
   const escFx = $('#esc-fx');
   const fxBadge = $('#fx-badge');
@@ -760,7 +907,7 @@
     '',
     'FX 01 // FILM GRAIN + SPOTLIGHT',
     'FX 02 // MATRIX PIXELS + INVERT LENS',
-    'FX 03 // INFRARED BANDHANI PASS'
+    'FX 03 // INFRARED LUT PASS'
   ];
 
   function resizeFxCanvas() {
@@ -785,19 +932,14 @@
   $('#btn-esc-fx')?.addEventListener('click', cycleFxMode);
 
   addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    if (lightbox.classList.contains('is-open')) {
-      lightbox.classList.remove('is-open');
-      return;
-    }
-    if (isExpanded) {
-      setExpanded(false);
-      return;
-    }
     if (viewHome.classList.contains('is-carousel-solid')) {
-      exitCarouselMode();
-      return;
+      if (e.key === 'ArrowLeft') { reelTarget -= 1; return; }
+      if (e.key === 'ArrowRight') { reelTarget += 1; return; }
     }
+    if (e.key !== 'Escape') return;
+    if (lightbox.classList.contains('is-open')) { lightbox.classList.remove('is-open'); return; }
+    if (isExpanded) { setExpanded(false); return; }
+    if (viewHome.classList.contains('is-carousel-solid')) { exitCarouselMode(); return; }
     if (window.innerWidth > 860) cycleFxMode();
   });
 
@@ -806,17 +948,15 @@
       fctx.clearRect(0, 0, fxW, fxH);
       if (fxMode === 1) {
         for (let i = 0; i < 110; i++) {
-          fctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.06)' : 'rgba(245,183,0,0.06)';
+          fctx.fillStyle = i % 2 ? 'rgba(244,239,230,0.06)' : 'rgba(229,169,59,0.06)';
           fctx.fillRect(Math.random() * fxW, Math.random() * fxH, 2, 2);
         }
       } else if (fxMode === 2) {
         const cell = 36;
-        fctx.fillStyle = 'rgba(245, 183, 0, 0.08)';
+        fctx.fillStyle = 'rgba(229, 169, 59, 0.09)';
         for (let y = 0; y < fxH; y += cell) {
           for (let x = 0; x < fxW; x += cell) {
-            if (Math.hypot(x - mx, y - my) < 220) {
-              fctx.fillRect(x, y, 4, 4);
-            }
+            if (Math.hypot(x - mx, y - my) < 220) fctx.fillRect(x, y, 4, 4);
           }
         }
       }
@@ -826,7 +966,7 @@
   requestAnimationFrame(drawFxLoop);
 
   /* =========================================================
-     10. INTERACTIVE DEVELOPER TERMINAL + CONFETTI
+     11. INTERACTIVE TERMINAL + CONFETTI
      ========================================================= */
   const termOut = $('#term-out');
   const termIn = $('#term-in');
@@ -835,7 +975,7 @@
   let histPos = -1;
 
   function confettiBurst() {
-    const colors = ['#F5B700', '#E6007E', '#16A34A', '#FFFFFF'];
+    const colors = ['#E5A93B', '#C92E5A', '#2DBE7B', '#F4EFE6'];
     for (let i = 0; i < 60; i++) {
       const dot = document.createElement('span');
       dot.className = 'confetti-dot';
@@ -848,30 +988,29 @@
       dot.animate([
         { transform: 'translate(0,0) scale(1) rotate(0deg)', opacity: 1 },
         { transform: `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist + 180}px) scale(0) rotate(240deg)`, opacity: 0 }
-      ], {
-        duration: 1100 + Math.random() * 500,
-        easing: 'cubic-bezier(.2,.8,.3,1)'
-      }).onfinish = () => dot.remove();
+      ], { duration: 1100 + Math.random() * 500, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => dot.remove();
     }
   }
 
   const TERM_CMDS = {
-    help: () => 'Available: whoami, ziu, skills, projects, seo, github, contact, sudo hire harsh, clear',
+    help: () => 'Available: whoami, ziu, skills, projects, seo, reel, github, contact, sudo hire harsh, clear',
     whoami: () => 'Harsh Marodia — Full-Stack Software Developer & AI Developer Intern at ZIU.\nLocation: Ahmedabad, Gujarat, India | Education: BCA (GLS, 2023–2026).',
     ziu: () => '<span class="cmd-ok">LIVE ROLE</span>: <span class="cmd-hi">AI Developer Intern @ ZIU</span> (Nov to Present)\nBuilding applied AI integrations & production full-stack workflows.',
-    skills: () => 'Languages  : C++, Java, Dart, JavaScript, PHP\nFrameworks : Flutter, Node.js, Express\nDatabases  : MongoDB, MySQL\nAlso       : Data Structures & Algorithms, Technical SEO, Shopify, WordPress',
+    skills: () => 'Languages  : C++, Java, Dart, JavaScript, PHP\nFrameworks : Flutter, Node.js, Express\nDatabases  : MongoDB, MySQL\nTools      : ChatGPT, Gemini, Google Antigravity, Stitch, Google Analytics, Git',
     projects: () => PROJECTS.map((p, i) => `${i + 1}. ${p.name} [${p.shortStack}] -> ${p.repo}`).join('\n'),
-    seo: () => 'Miskon International (04/2024 – 06/2024) | Ahmedabad\nOn-page SEO, keyword architecture & site performance -> +15% organic traffic.',
-    github: () => 'GitHub: https://github.com/Harshmarodia\nRepos : Vehicle-Service-App, library-management-system, momo-express, TIC-TAC-TOE',
+    seo: () => 'Miskon International (04/2024 – 06/2024) | Ahmedabad\n3 months hands-on SEO training, keyword research & Google Analytics -> +15% organic traffic.',
+    reel: () => {
+      navigateTo('home');
+      setTimeout(enterCarouselMode, 260);
+      return '<span class="cmd-ok">LAUNCHING</span> 3D 35mm Movie Reel Carousel...';
+    },
+    github: () => 'GitHub: https://github.com/Harshmarodia\nRepos : Vehicle-Service-App, library-management-system, TIC-TAC-TOE',
     contact: () => 'Email   : harshmarodia1207@gmail.com\nPhone   : +91 7461900381\nLinkedIn: https://www.linkedin.com/in/harsh-marodia-297aa63b9',
     'sudo hire harsh': () => {
       confettiBurst();
       return '<span class="cmd-ok">PERMISSION GRANTED.</span> Offer ready! Reach out at <span class="cmd-hi">harshmarodia1207@gmail.com</span>.';
     },
-    clear: () => {
-      termOut.innerHTML = '';
-      return null;
-    }
+    clear: () => { termOut.innerHTML = ''; return null; }
   };
 
   function runTerminalCmd(raw) {
@@ -914,7 +1053,7 @@
   runTerminalCmd('help');
 
   /* =========================================================
-     11. FREE ZERO-BACKEND CONTACT FORM HANDLER
+     12. ZERO-BACKEND CONTACT FORM HANDLER
      ========================================================= */
   $('#contact-form')?.addEventListener('submit', e => {
     e.preventDefault();
@@ -930,12 +1069,11 @@
 
     const status = $('#form-status');
     status.textContent = 'Brief copied to clipboard & opening email client ✓';
-    status.style.color = '#0E3B2C';
+    status.style.color = '#113226';
 
     const mailto = `mailto:harshmarodia1207@gmail.com?subject=${encodeURIComponent(`[Portfolio] ${type} — ${name}`)}&body=${encodeURIComponent(bodyText)}`;
     window.location.href = mailto;
   });
 
-  /* Initialize hash route on load */
   syncFromHash();
 })();
